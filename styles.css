@@ -333,6 +333,9 @@ p{margin:0 0 1em}
 .gallery button:hover{transform:translateY(-4px) scale(1.01);box-shadow:var(--shadow)}
 .gallery img{width:100%;height:auto}
 
+/* tlačidlo „zobraziť celú galériu“ – potrebné len na menších obrazovkách */
+.gallery-more{display:none;justify-content:center;margin-top:.5rem}
+
 /* ---------------------------- POLOHA ---------------------------- */
 .dist{list-style:none;margin:1.6rem 0;padding:0;display:grid;gap:0}
 .dist li{
@@ -552,6 +555,10 @@ body.locked{overflow:hidden}
 
 @media (max-width:720px){
   .gallery{columns:2}
+  /* zbalená galéria: 6 fotiek (3 riadky po 2) + tlačidlo */
+  .gallery.is-collapsed button:nth-child(n+7){display:none}
+  .gallery-more{display:flex}
+  .gallery-more .btn{width:100%;max-width:420px}
   /* na mobile panel splynie s obsahom a je kompaktnejší */
   .rooms-cta{padding:1.6rem 1.4rem;text-align:center;align-items:center}
   .rooms-cta p{margin-bottom:1.2rem}
@@ -577,5 +584,7 @@ body.locked{overflow:hidden}
 
 @media (max-width:460px){
   .gallery{columns:1}
+  /* jeden stĺpec → stačia 4 fotky, aby sekcia nebola nekonečná */
+  .gallery.is-collapsed button:nth-child(n+5){display:none}
   .rooms{grid-template-columns:1fr}
 }

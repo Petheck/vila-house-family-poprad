@@ -383,6 +383,45 @@ function renderGallery() {
     </button>`).join('');
 }
 
+/* Zbalená galéria na mobile – tlačidlo odomkne zvyšok fotiek.
+   Počet viditeľných fotiek riadi CSS (:nth-child), tu len prepíname triedu. */
+function initGalleryToggle() {
+  const gallery = $('#gallery');
+  const btn = $('#galleryMore');
+  if (!gallery || !btn) return;
+
+  const hiddenCount = () =>
+    $$('#gallery button').filter(b => b.offsetParent === null).length;
+
+  const paint = () => {
+    const collapsed = gallery.classList.contains('is-collapsed');
+    btn.textContent = collapsed
+      ? `Zobraziť celú galériu (${GALLERY.length} fotiek)`
+      : 'Zobraziť menej';
+    btn.setAttribute('aria-expanded', String(!collapsed));
+  };
+
+  btn.addEventListener('click', () => {
+    const collapsing = !gallery.classList.contains('is-collapsed');
+    gallery.classList.toggle('is-collapsed');
+    paint();
+    // pri zbalení sa vrátime na začiatok galérie, aby stránka „neodskočila“
+    if (collapsing) {
+      $('#galeria').scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+  });
+
+  paint();
+  // ak sa okno zväčší nad mobil, CSS zobrazí všetko a tlačidlo sa skryje;
+  // po zmenšení späť musí text tlačidla stále zodpovedať stavu
+  window.addEventListener('resize', paint, { passive: true });
+
+  // bezpečnostná poistka: keby CSS nič neskrylo, tlačidlo nemá zmysel
+  if (hiddenCount() === 0 && getComputedStyle(btn.parentElement).display === 'none') {
+    btn.parentElement.setAttribute('aria-hidden', 'true');
+  }
+}
+
 function openLightbox(set, index) {
   lbSet = set;
   lbIndex = index;
@@ -515,5 +554,6 @@ function initReveal() {
 /* ---- init ---- */
 renderRooms();
 renderGallery();
+initGalleryToggle();
 initReveal();
 $('#year').textContent = new Date().getFullYear();

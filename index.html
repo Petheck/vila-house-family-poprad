@@ -263,7 +263,12 @@
   </div>
 
   <div class="wrap">
-    <div class="gallery" id="gallery"></div>
+    <!-- Na mobile je galéria zbalená na niekoľko fotiek, zvyšok odomkne tlačidlo nižšie. -->
+    <div class="gallery is-collapsed" id="gallery"></div>
+
+    <div class="gallery-more">
+      <button class="btn btn-outline btn-lg" id="galleryMore" aria-expanded="false" aria-controls="gallery"></button>
+    </div>
   </div>
 </section>
 
